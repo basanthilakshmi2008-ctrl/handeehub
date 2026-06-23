@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>HandiHub | Social Impact Marketplace</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#F8F6F1;
+color:#2D5A4A;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+button{
+cursor:pointer;
+}
+
+.navbar{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:20px 8%;
+
+background:rgba(255,255,255,.7);
+
+backdrop-filter:blur(20px);
+
+position:sticky;
+
+top:0;
+
+z-index:999;
+
+}
+
+.logo{
+display:flex;
+gap:12px;
+align-items:center;
+}
+
+.logo-icon{
+
+width:42px;
+height:42px;
+
+background:
+linear-gradient(
+135deg,
+#7C9D7A,
+#A67C52
+);
+
+border-radius:50%;
+}
+
+.logo h2{
+font-size:30px;
+}
+
+.nav{
+
+display:flex;
+
+gap:25px;
+
+}
+
+.hero{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+padding:90px 8%;
+
+align-items:center;
+
+}
+
+.hero h1{
+
+font-size:70px;
+
+line-height:1.1;
+
+}
+
+.hero p{
+
+margin-top:20px;
+
+font-size:18px;
+
+color:#777;
+
+}
+
+.hero-buttons{
+
+display:flex;
+
+gap:20px;
+
+margin-top:40px;
+
+}
+
+.primary{
+
+background:#2D5A4A;
+
+color:white;
+
+padding:18px 32px;
+
+border:none;
+
+border-radius:18px;
+
+}
+
+.secondary{
+
+background:#E7DFC6;
+
+padding:18px 32px;
+
+border:none;
+
+border-radius:18px;
+
+}
+
+.search{
+
+margin-top:35px;
+
+display:flex;
+
+}
+
+.search input{
+
+width:420px;
+
+padding:18px;
+
+border:none;
+
+border-radius:16px 0 0 16px;
+
+}
+
+.search button{
+
+padding:18px 24px;
+
+background:#7C9D7A;
+
+color:white;
+
+border:none;
+
+border-radius:0 16px 16px 0;
+
+}
+
+.hero-right{
+
+display:flex;
+
+justify-content:center;
+
+}
+
+.hero-card{
+
+width:500px;
+
+height:500px;
+
+background:white;
+
+border-radius:35px;
+
+overflow:hidden;
+
+box-shadow:0 20px 60px rgba(0,0,0,.08);
+
+}
+
+.hero-card img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+}
+
+.section{
+
+padding:80px 8%;
+
+}
+
+.title{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-bottom:30px;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(
+auto-fit,
+minmax(
+280px,
+1fr
+));
+
+gap:30px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:30px;
+
+overflow:hidden;
+
+box-shadow:0 12px 40px rgba(0,0,0,.05);
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:
+translateY(-8px);
+
+}
+
+.card img{
+
+width:100%;
+
+height:260px;
+
+object-fit:cover;
+
+}
+
+.info{
+
+padding:20px;
+
+}
+
+.badges{
+
+display:flex;
+
+gap:10px;
+
+}
+
+.badge{
+
+background:#E7DFC6;
+
+padding:8px 12px;
+
+border-radius:20px;
+
+font-size:12px;
+
+}
+
+.price{
+
+font-size:28px;
+
+margin-top:12px;
+
+}
+
+.actions{
+
+display:flex;
+
+gap:10px;
+
+margin-top:20px;
+
+}
+
+.cart{
+
+flex:1;
+
+background:#2D5A4A;
+
+color:white;
+
+border:none;
+
+padding:15px;
+
+border-radius:16px;
+
+}
+
+.wishlist{
+
+width:55px;
+
+border:none;
+
+background:#F8F6F1;
+
+border-radius:16px;
+
+}
+
+.impact{
+
+background:#2D5A4A;
+
+color:white;
+
+padding:90px;
+
+text-align:center;
+
+}
+
+.stats{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(3,1fr);
+
+margin-top:50px;
+
+}
+
+.stats h1{
+
+font-size:60px;
+
+}
+
+.reviews{
+
+padding:80px 8%;
+
+}
+
+.review-grid{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(3,1fr);
+
+gap:30px;
+
+}
+
+.review{
+
+background:white;
+
+padding:40px;
+
+border-radius:30px;
+
+}
+
+.ai{
+
+position:fixed;
+
+right:30px;
+
+bottom:30px;
+
+}
+
+.ai button{
+
+background:#2D5A4A;
+
+color:white;
+
+padding:20px;
+
+border:none;
+
+border-radius:999px;
+
+}
+
+footer{
+
+background:#2D5A4A;
+
+color:white;
+
+padding:60px 8%;
+
+display:grid;
+
+grid-template-columns:
+
+repeat(3,1fr);
+
+}
+
+@media(max-width:900px){
+
+.hero{
+
+grid-template-columns:1fr;
+
+}
+
+.hero h1{
+
+font-size:48px;
+
+}
+
+.nav{
+
+display:none;
+
+}
+
+.review-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.stats{
+
+grid-template-columns:1fr;
+
+gap:30px;
+
+}
+
+footer{
+
+grid-template-columns:1fr;
+
+gap:40px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+
+<div class="logo-icon"></div>
+
+<div>
+
+<h2>HandiHub</h2>
+
+<small>Social Impact Marketplace</small>
+
+</div>
+
+</div>
+
+<div class="nav">
+
+<a>Home</a>
+
+<a>Trending</a>
+
+<a>Coupons</a>
+
+<a>New Arrivals</a>
+
+<a>Best Sellers</a>
+
+<a>Eco Products</a>
+
+<a>Seller Stores</a>
+
+<a>Contact</a>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h1>
+
+Shop With Purpose.
+
+</h1>
+
+<p>
+
+Empowering communities through ethical and sustainable shopping.
+
+</p>
+
+<div class="hero-buttons">
+
+<button class="primary">
+
+Explore Marketplace
+
+</button>
+
+<button class="secondary">
+
+Support Communities
+
+</button>
+
+</div>
+
+<div class="search">
+
+<input
+placeholder="Search handmade products">
+
+<button>
+
+Search
+
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="hero-card">
+
+<img src="https://images.unsplash.com/photo-1517705008128-361805f42e86">
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="title">
+
+<h2>
+
+Featured Products
+
+</h2>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1603199506016-b9a594b593c0">
+
+<div class="info">
+
+<div class="badges">
+
+<div class="badge">
+
+Handmade
+
+</div>
+
+<div class="badge">
+
+Eco
+
+</div>
+
+</div>
+
+<h3>
+
+Jute Basket
+
+</h3>
+
+<p>
+
+Seller • Vijayawada
+
+</p>
+
+<div class="price">
+
+₹1299
+
+</div>
+
+<div class="actions">
+
+<button class="wishlist">
+
+♡
+
+</button>
+
+<button class="cart">
+
+Add To Cart
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1523413651479-597eb2da0ad6">
+
+<div class="info">
+
+<div class="badges">
+
+<div class="badge">
+
+Ceramic
+
+</div>
+
+</div>
+
+<h3>
+
+Pottery Vase
+
+</h3>
+
+<p>
+
+Seller • Hyderabad
+
+</p>
+
+<div class="price">
+
+₹1899
+
+</div>
+
+<div class="actions">
+
+<button class="wishlist">
+
+♡
+
+</button>
+
+<button class="cart">
+
+Add To Cart
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36">
+
+<div class="info">
+
+<div class="badges">
+
+<div class="badge">
+
+Handmade
+
+</div>
+
+</div>
+
+<h3>
+
+Wooden Lamp
+
+</h3>
+
+<p>
+
+Seller • Chennai
+
+</p>
+
+<div class="price">
+
+₹2599
+
+</div>
+
+<div class="actions">
+
+<button class="wishlist">
+
+♡
+
+</button>
+
+<button class="cart">
+
+Add To Cart
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="impact">
+
+<h2>
+
+Your Purchases Create Impact
+
+</h2>
+
+<div class="stats">
+
+<div>
+
+<h1>1500+</h1>
+
+<p>Artisans</p>
+
+</div>
+
+<div>
+
+<h1>25K+</h1>
+
+<p>Orders</p>
+
+</div>
+
+<div>
+
+<h1>80%</h1>
+
+<p>Sustainable</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="reviews">
+
+<h2>
+
+Customer Reviews
+
+</h2>
+
+<br>
+
+<div class="review-grid">
+
+<div class="review">
+
+★★★★★
+
+<br><br>
+
+Beautiful premium handmade experience.
+
+</div>
+
+<div class="review">
+
+★★★★★
+
+<br><br>
+
+Love supporting artisans.
+
+</div>
+
+<div class="review">
+
+★★★★★
+
+<br><br>
+
+Luxury sustainable shopping.
+
+</div>
+
+</div>
+
+</section>
+
+<div class="ai">
+
+<button>
+
+✨ AI Assistant
+
+</button>
+
+</div>
+
+<footer>
+
+<div>
+
+<h3>
+
+HandiHub
+
+</h3>
+
+Luxury Sustainable Marketplace
+
+</div>
+
+<div>
+
+Buyer Help
+
+<br><br>
+
+Orders
+
+<br>
+
+Tracking
+
+<br>
+
+Support
+
+</div>
+
+<div>
+
+Seller Resources
+
+<br><br>
+
+Dashboard
+
+<br>
+
+Analytics
+
+<br>
+
+Payouts
+
+</div>
+
+</footer>
+
+</body>
+
+</html>
